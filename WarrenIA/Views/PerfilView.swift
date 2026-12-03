@@ -107,7 +107,7 @@ struct PerfilView: View {
                         Spacer()
                         
                         Text("Desativado")
-                            .font(.system(size: 13))
+                            .font(.system(size: 16))
                             .foregroundColor(.gray)
                     }
                     .padding(16)
@@ -135,6 +135,10 @@ struct PerfilView: View {
                     // Análise automática
                     HStack {
                         Image(systemName: "square.dashed")
+                            .foregroundColor(.green)
+                            .frame(width: 36, height: 36)
+                            .background(Color.green.opacity(0.1))
+                            .cornerRadius(8)
 
                         Toggle(
                             "Análise automática",
@@ -147,7 +151,11 @@ struct PerfilView: View {
 
                     // Nível do puxão de orelha
                     HStack {
-                        Image(systemName: "square.dashed")
+                        Image(systemName: "star")
+                            .foregroundColor(.orange)
+                            .frame(width: 36, height: 36)
+                            .background(Color.orange.opacity(0.1))
+                            .cornerRadius(8)
 
                         Text("Nível de puxão de orelha")
 
@@ -161,6 +169,26 @@ struct PerfilView: View {
                 } // Fecha o VStack do cartão
                 .background(.white)
                 .cornerRadius(14)
+                
+                HStack {
+                    Image(systemName: "trash")
+                        .foregroundColor(.red)
+                        .frame(width: 36, height: 36)
+                        .background(Color.red.opacity(0.1))
+                        .cornerRadius(8)
+
+                    Text("Apagar todos os dados")
+                        .foregroundColor(.red)
+                    
+                    Spacer()
+
+                }
+                .padding(16)
+                .background(.white)
+                .cornerRadius(14)
+
+                
+                
 
             } // Fecha o VStack da seção Warren IA
             .padding(.horizontal, 16)
