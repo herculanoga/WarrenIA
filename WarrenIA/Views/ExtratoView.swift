@@ -52,8 +52,8 @@ struct ExtratoView : View {
                             .font(.system(size: 18, weight: .medium))
                         
                         Text("Seus dados ficam apenas no seu dispositivo.")
-                            .font(.system(size: 15, weight: .regular))
-                            .foregroundColor(.gray)
+                            .font(.system(size: 13))
+                            .foregroundColor(.secondary)
 
             
                     }
@@ -78,7 +78,8 @@ struct ExtratoView : View {
                     RoundedRectangle(cornerRadius: 14)
                         .stroke(Color.green, style: StrokeStyle(lineWidth: 1.5, dash: [6]))
                 )
-                .padding(20)
+                .padding(.horizontal, 16)
+                .padding(.top, 20)
 
                 //criando o bloco de transacoes//
                 
@@ -91,8 +92,8 @@ struct ExtratoView : View {
                             .font(.system(size: 18, weight: .medium))
 
                         Text("Último extrato - março de 2026")
-                            .font(.system(size: 15, weight: .regular))
-                            .foregroundColor(.gray)
+                            .font(.system(size: 13))
+                            .foregroundColor(.secondary)
                     }
                     //Conjunto de Blocos//
                     
@@ -133,9 +134,9 @@ struct ExtratoView : View {
                             iconBackgroundColor: .red
                         )
                     }
-                    .padding()
+                    .padding(16)
                     .background(.white)
-                    .cornerRadius(10)
+                    .cornerRadius(12)
                     
                 }
                 .padding(.horizontal, 16)
@@ -144,6 +145,7 @@ struct ExtratoView : View {
             }
             .background(.gray.opacity(0.1))
             .frame(maxWidth: .infinity)
+            .padding(.bottom, 16)
 
 
          }

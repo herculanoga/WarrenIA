@@ -20,7 +20,7 @@ struct MainTabView: View {
                     Text("Histórico")
                 }
             
-            Text("Perfil")
+               PerfilView()
                 .tabItem {
                     Image(systemName: "person")
                     Text("Perfil")
