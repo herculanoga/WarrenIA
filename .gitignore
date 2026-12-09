@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode user-specific
+xcuserdata/
+*.xcuserstate
+
+# Xcode build artifacts
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Xcode SCM leftovers
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager (do not ignore Package.resolved)
+.build/
+.swiftpm/
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
