@@ -1,24 +1,26 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct ExtratoView : View {
+    @State private var mostrarSeletor = false
     var body: some View {
         VStack (spacing : 0) {
             //cabeçalho verde//
             VStack(alignment: .leading, spacing: 3) {
-                
+
                 Text("Extrato")
                     .font(.system(size: 30, weight: .medium))
                     .foregroundColor(.white)
-                
+
                 Text("Importe o seu extrato em PDF")
                     .font(.system(size: 15))
                     .foregroundColor(.white.opacity(0.7))
-                                
+
 
             }
             .padding(.bottom, 20)
 
-            
+
             .frame(
                 maxWidth: .infinity,
                 alignment: .leading
@@ -26,41 +28,42 @@ struct ExtratoView : View {
             .padding(.top, 60)
             .padding(.horizontal, 16)
             .background(Color(red: 0.102, green: 0.478, blue: 0.235))
-            
+
             // bloco para importacao de arquivos //
-            
+
             VStack {
                 VStack(spacing: 20) {
-                    
+
                     ZStack {
                         Circle()
                             .fill(.green.opacity(0.25))
                             .frame(width: 65, height: 65)
-                            
+
 
                         Image(systemName: "arrow.down.doc")
                             .font(.system(size: 28))
                             .foregroundColor(
                                 Color(red: 0.102, green: 0.478, blue: 0.235)
                             )
-                        
+
                     }
-                    
+
 
                     VStack(spacing: 5) {
                         Text("Importar extrato PDF")
                             .font(.system(size: 18, weight: .medium))
-                        
+
                         Text("Seus dados ficam apenas no seu dispositivo.")
                             .font(.system(size: 13))
                             .foregroundColor(.secondary)
 
-            
+
                     }
-                    
-                       
+
+
                     Button("Selecionar arquivo") {
-                            
+                        mostrarSeletor = true
+
                     }
                     .foregroundColor(.white)
                     .padding(.horizontal, 16)
@@ -82,12 +85,12 @@ struct ExtratoView : View {
                 .padding(.top, 20)
 
                 //criando o bloco de transacoes//
-                
+
                 //Textos para transacoes//
                 VStack(alignment: .leading, spacing: 10){
-                    
+
                     VStack(alignment: .leading, spacing: 6){
-                        
+
                         Text("Transações")
                             .font(.system(size: 18, weight: .medium))
 
@@ -96,7 +99,7 @@ struct ExtratoView : View {
                             .foregroundColor(.secondary)
                     }
                     //Conjunto de Blocos//
-                    
+
                     VStack{
                         TransactionRow (
                             nome: "Carrefour",
@@ -137,21 +140,30 @@ struct ExtratoView : View {
                     .padding(16)
                     .background(.white)
                     .cornerRadius(12)
-                    
+
                 }
                 .padding(.horizontal, 16)
-                
+
                 Spacer()
             }
             .background(.gray.opacity(0.1))
             .frame(maxWidth: .infinity)
             .padding(.bottom, 16)
+        }
+        .fileImporter(
+            isPresented: $mostrarSeletor,
+            allowedContentTypes: [.pdf]
+        ) { resultado in
+            switch resultado {
+            case .success(let arquivo):
+                print("PDF selecionado: \(arquivo.lastPathComponent)")
 
-
-         }
-       }
+            case .failure(let erro):
+                print("Erro: \(erro.localizedDescription)")
+            }
+        }
     }
-
+}
 
 #Preview {
     ExtratoView()
