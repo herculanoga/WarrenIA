@@ -3,6 +3,15 @@ import UniformTypeIdentifiers
 
 struct ExtratoView : View {
     @State private var mostrarSeletor = false
+
+    private func carregarPDFTeste() {
+        let arquivo = Bundle.main.url(
+                forResource: "extrato-teste",
+                withExtension: "pdf"
+            )
+        // implementar lógica de teste aqui, se necessário
+    }
+
     var body: some View {
         VStack (spacing : 0) {
             //cabeçalho verde//
