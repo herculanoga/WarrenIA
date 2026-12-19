@@ -9,6 +9,12 @@ struct ExtratoView : View {
                 forResource: "extrato-teste",
                 withExtension: "pdf"
             )
+        if arquivo != nil {
+            print("PDF encontrado")
+        } else {
+            print("PDF não encontrado")
+        }
+        
         // implementar lógica de teste aqui, se necessário
     }
 
@@ -170,6 +176,9 @@ struct ExtratoView : View {
             case .failure(let erro):
                 print("Erro: \(erro.localizedDescription)")
             }
+        }
+        .onAppear {
+                   carregarPDFTeste()
         }
     }
 }
