@@ -1,8 +1,11 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import PDFKit
 
 struct ExtratoView : View {
-    @State private var mostrarSeletor = false
+
+        @State private var mostrarSeletor = false
+        @State private var statusPDF = "Aguardando teste"
 
     private func carregarPDFTeste() {
         let arquivo = Bundle.main.url(
@@ -10,11 +13,11 @@ struct ExtratoView : View {
                 withExtension: "pdf"
             )
         if arquivo != nil {
-            print("PDF encontrado")
+            statusPDF = "PDF encontrado"
         } else {
-            print("PDF não encontrado")
+            statusPDF = "PDF não encontrado"
         }
-        
+
         // implementar lógica de teste aqui, se necessário
     }
 
@@ -30,6 +33,9 @@ struct ExtratoView : View {
                 Text("Importe o seu extrato em PDF")
                     .font(.system(size: 15))
                     .foregroundColor(.white.opacity(0.7))
+
+                Text(statusPDF)
+                    .foregroundColor(.white)
 
 
             }
