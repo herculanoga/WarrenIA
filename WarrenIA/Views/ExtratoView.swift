@@ -12,10 +12,13 @@ struct ExtratoView : View {
                 forResource: "extrato-teste",
                 withExtension: "pdf"
             )
-        if arquivo != nil {
+        if let urlSegura = arquivo {
             statusPDF = "PDF encontrado"
+            let documento = PDFDocument(url: urlSegura)
+
         } else {
             statusPDF = "PDF não encontrado"
+
         }
 
         // implementar lógica de teste aqui, se necessário
